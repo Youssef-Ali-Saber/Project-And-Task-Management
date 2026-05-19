@@ -1,0 +1,6 @@
+@ProjectAndTaskManagement.WebApi_HostAddress = http://localhost:5044
+
+GET {{ProjectAndTaskManagement.WebApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
