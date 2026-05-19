@@ -9,12 +9,18 @@
 
     <ItemGroup>
         <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.11"/>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.1" />
     </ItemGroup>
 
     <ItemGroup>
       <Content Include="..\..\.dockerignore">
         <Link>.dockerignore</Link>
       </Content>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\ProjectAndTaskManagement.Application\ProjectAndTaskManagement.Application.csproj" />
+        <ProjectReference Include="..\ProjectAndTaskManagement.Infrastructure\ProjectAndTaskManagement.Infrastructure.csproj" />
     </ItemGroup>
 
 </Project>

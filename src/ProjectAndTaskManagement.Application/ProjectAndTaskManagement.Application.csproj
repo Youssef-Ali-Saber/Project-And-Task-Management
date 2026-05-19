@@ -6,4 +6,8 @@
         <Nullable>enable</Nullable>
     </PropertyGroup>
 
+    <ItemGroup>
+        <ProjectReference Include="..\ProjectAndTaskManagement.Domain\ProjectAndTaskManagement.Domain.csproj" />
+    </ItemGroup>
+
 </Project>
