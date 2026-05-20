@@ -21,4 +21,12 @@ public static class ApiRoutes
         public const string Delete = ModuleUrl + "/{id:guid}";
     }
     
+    public static class Tasks
+    {
+        private const string ModuleUrl = BaseUrl + "tasks";
+        public const string Create = ModuleUrl;
+        public const string UpdateStatus = ModuleUrl + "/{id:guid}/status";
+        public const string Delete = ModuleUrl + "/{id:guid}";
+        public const string GetByProject = ModuleUrl + "{projectId:guid}";
+    }
 }
