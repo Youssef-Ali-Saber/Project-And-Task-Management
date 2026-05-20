@@ -12,6 +12,7 @@ using ProjectAndTaskManagement.Domain.Interfaces;
 using ProjectAndTaskManagement.Infrastructure.Data;
 using ProjectAndTaskManagement.Infrastructure.Repositories;
 using ProjectAndTaskManagement.Infrastructure.Services;
+using StackExchange.Redis;
 
 namespace ProjectAndTaskManagement.Infrastructure;
 
@@ -26,6 +27,10 @@ public static class DependencyInjection
         var jwtConfigs = new JwtConfigurations();
         configuration.Bind(JwtConfigurations.SectionName, jwtConfigs);
         services.AddSingleton(jwtConfigs);
+        
+        var redisConfigs = new RedisConfigurations();
+        configuration.Bind(RedisConfigurations.SectionName, redisConfigs);
+        services.AddSingleton(redisConfigs);
         
         // Register DbContext
         services.AddDbContext<ApplicationDbContext>(options =>
@@ -49,6 +54,19 @@ public static class DependencyInjection
         .AddEntityFrameworkStores<ApplicationDbContext>()
         .AddDefaultTokenProviders();
         
+        // Add Redis Cache
+        services.AddStackExchangeRedisCache(options =>
+        {
+            options.Configuration = configuration["Redis:Configuration"];
+            options.InstanceName = configuration["Redis:InstanceName"] ?? "ProjectAndTaskManagement_";
+        });
+
+        services.AddSingleton<IConnectionMultiplexer>(_ =>
+            ConnectionMultiplexer.Connect(configuration["Redis:Configuration"]!));
+        
+        
+        // Register Cache Service
+        services.AddScoped<ICacheService, RedisCacheService>();
         
         // Register TokenService
         services.AddScoped<ITokenService, TokenService>();

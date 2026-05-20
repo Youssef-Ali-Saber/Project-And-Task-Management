@@ -1,5 +1,7 @@
 using MediatR;
+using ProjectAndTaskManagement.Application.Common.Caching;
 using ProjectAndTaskManagement.Application.Common.Models;
+using ProjectAndTaskManagement.Application.Interfaces;
 using ProjectAndTaskManagement.Domain.Entities.Projects;
 using ProjectAndTaskManagement.Domain.Interfaces;
 
@@ -7,16 +9,12 @@ namespace ProjectAndTaskManagement.Application.Features.Projects.Commands.Create
 
 public class CreateProjectCommandHandler(
     IProjectRepository projectRepository,
-    IUnitOfWork unitOfWork) 
+    IUnitOfWork unitOfWork,
+    ICacheService cacheService)
     : IRequestHandler<CreateProjectCommand, Result<Guid>>
 {
     public async Task<Result<Guid>> Handle(CreateProjectCommand request, CancellationToken cancellationToken)
     {
-        if (string.IsNullOrWhiteSpace(request.Name))
-        {
-            return Result<Guid>.Failure("Project name is required");
-        }
-
         var project = new Project
         {
             Name = request.Name.Trim(),
@@ -25,6 +23,7 @@ public class CreateProjectCommandHandler(
 
         await projectRepository.AddAsync(project, cancellationToken);
         await unitOfWork.SaveChangesAsync(cancellationToken);
+        await cacheService.RemoveByPatternAsync(CacheKeys.ProjectsPagePattern, cancellationToken);
 
         return Result<Guid>.Success(project.Id);
     }

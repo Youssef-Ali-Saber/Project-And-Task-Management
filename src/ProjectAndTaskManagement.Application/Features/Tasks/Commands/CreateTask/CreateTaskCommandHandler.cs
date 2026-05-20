@@ -1,5 +1,7 @@
 using MediatR;
+using ProjectAndTaskManagement.Application.Common.Caching;
 using ProjectAndTaskManagement.Application.Common.Models;
+using ProjectAndTaskManagement.Application.Interfaces;
 using ProjectAndTaskManagement.Domain.Entities.Projects;
 using ProjectAndTaskManagement.Domain.Interfaces;
 
@@ -8,7 +10,8 @@ namespace ProjectAndTaskManagement.Application.Features.Tasks.Commands.CreateTas
 public class CreateTaskCommandHandler(
     IProjectRepository projectRepository,
     IProjectTaskRepository taskRepository,
-    IUnitOfWork unitOfWork) 
+    IUnitOfWork unitOfWork,
+    ICacheService cacheService)
     : IRequestHandler<CreateTaskCommand, Result<Guid>>
 {
     public async Task<Result<Guid>> Handle(CreateTaskCommand request, CancellationToken cancellationToken)
@@ -36,6 +39,7 @@ public class CreateTaskCommandHandler(
 
         await taskRepository.AddAsync(task, cancellationToken);
         await unitOfWork.SaveChangesAsync(cancellationToken);
+        await cacheService.RemoveByPatternAsync(CacheKeys.ProjectTasksPagePattern(request.ProjectId), cancellationToken);
 
         return Result<Guid>.Success(task.Id);
     }
