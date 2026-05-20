@@ -2,6 +2,7 @@ using System.Linq.Expressions;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using ProjectAndTaskManagement.Domain.Entities.Base;
 using ProjectAndTaskManagement.Domain.Entities.Projects;
 
 namespace ProjectAndTaskManagement.Infrastructure.Data;
@@ -43,5 +44,35 @@ public class ApplicationDbContext(
                 modelBuilder.Entity(entityType.ClrType).HasQueryFilter(lambda);
             }
         }
+    }
+    
+    public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+    {
+        foreach (var entry in ChangeTracker.Entries<FullAuditedEntity<Guid>>())
+        {
+            //todo: replace null with actual userId from currentUserService when implemented
+            switch (entry.State)
+            {
+                case EntityState.Added:
+                    entry.Entity.CreationTime = DateTime.UtcNow;
+                    entry.Entity.CreatorId = null;
+                    entry.Entity.IsDeleted = false;
+                    break;
+                    
+                case EntityState.Modified:
+                    entry.Entity.LastModificationTime = DateTime.UtcNow;
+                    entry.Entity.LastModifierId = null;
+                    break;
+                    
+                case EntityState.Deleted:
+                    entry.State = EntityState.Modified;
+                    entry.Entity.IsDeleted = true;
+                    entry.Entity.DeletionTime = DateTime.UtcNow;
+                    entry.Entity.DeleterId = null;
+                    break;
+            }
+        }
+        
+        return await base.SaveChangesAsync(cancellationToken);
     }
 }

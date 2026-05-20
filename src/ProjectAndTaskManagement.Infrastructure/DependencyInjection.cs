@@ -8,7 +8,9 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 using ProjectAndTaskManagement.Application.Configurations;
 using ProjectAndTaskManagement.Application.Interfaces;
+using ProjectAndTaskManagement.Domain.Interfaces;
 using ProjectAndTaskManagement.Infrastructure.Data;
+using ProjectAndTaskManagement.Infrastructure.Repositories;
 using ProjectAndTaskManagement.Infrastructure.Services;
 
 namespace ProjectAndTaskManagement.Infrastructure;
@@ -47,6 +49,10 @@ public static class DependencyInjection
         
         // Register TokenService
         services.AddScoped<ITokenService, TokenService>();
+        services.AddScoped(typeof(IGenericRepository<,>), typeof(GenericRepository<,>));
+        services.AddScoped<IProjectRepository, ProjectRepository>();
+        services.AddScoped<IProjectTaskRepository, ProjectTaskRepository>();
+        services.AddScoped<IUnitOfWork, UnitOfWork>();
 
         // Register JWT Authentication
         services.AddAuthentication(options =>
