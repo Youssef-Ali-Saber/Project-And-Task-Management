@@ -20,4 +20,5 @@ RUN dotnet publish "./ProjectAndTaskManagement.WebApi.csproj" -c $BUILD_CONFIGUR
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
+COPY ["src/ProjectAndTaskManagement.WebApi/appsettings.json", "./appsettings.json"]
 ENTRYPOINT ["dotnet", "ProjectAndTaskManagement.WebApi.dll"]
