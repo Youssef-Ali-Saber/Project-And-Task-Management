@@ -4,5 +4,5 @@ namespace ProjectAndTaskManagement.Application.Interfaces;
 
 public interface ITokenService
 {
-    string GenerateToken(IdentityUser<Guid> user);
+    Task<string> GenerateTokenAsync(IdentityUser<Guid> user);
 }

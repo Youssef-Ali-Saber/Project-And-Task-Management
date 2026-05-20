@@ -46,7 +46,7 @@ public class LoginCommandHandler(
         }
 
         // Generate authentication token
-        var token = tokenService.GenerateToken(user);
+        var token = await tokenService.GenerateTokenAsync(user);
         
         // Return successful login result with user details
         return Result<LoginResult>.Success(new LoginResult(

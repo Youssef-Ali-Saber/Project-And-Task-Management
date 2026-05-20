@@ -1,10 +1,13 @@
 using MediatR;
 using Microsoft.AspNetCore.Identity;
 using ProjectAndTaskManagement.Application.Common.Models;
+using ProjectAndTaskManagement.Domain.Enums;
 
 namespace ProjectAndTaskManagement.Application.Features.Authentication.Commands.Register;
 
-public class RegisterCommandHandler(UserManager<IdentityUser<Guid>> userManager) 
+public class RegisterCommandHandler(
+    UserManager<IdentityUser<Guid>> userManager,
+    RoleManager<IdentityRole<Guid>> roleManager)
     : IRequestHandler<RegisterCommand, Result>
 {
     public async Task<Result> Handle(RegisterCommand request, CancellationToken cancellationToken)
@@ -26,6 +29,12 @@ public class RegisterCommandHandler(UserManager<IdentityUser<Guid>> userManager)
         if (!result.Succeeded)
         {
             return Result.Failure(result.Errors.Select(e => e.Description).ToList());
+        }
+        
+        var roleResult = await userManager.AddToRoleAsync(user, nameof(AppRoles.User));
+        if (!roleResult.Succeeded)
+        {
+            return Result.Failure(roleResult.Errors.Select(e => e.Description).ToList());
         }
 
         return Result.Success();

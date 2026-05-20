@@ -9,11 +9,12 @@ using ProjectAndTaskManagement.Application.Features.Projects.Commands.UpdateProj
 using ProjectAndTaskManagement.Application.Features.Projects.Queries.GetAllProjects;
 using ProjectAndTaskManagement.Application.Features.Projects.Queries.GetProjectById;
 using ProjectAndTaskManagement.Application.Routes;
+using ProjectAndTaskManagement.Domain.Enums;
 using ProjectAndTaskManagement.WebApi.Controllers.Base;
 
 namespace ProjectAndTaskManagement.WebApi.Controllers;
 
-[Authorize]
+[Authorize(Roles = $"{nameof(AppRoles.Admin)},{nameof(AppRoles.User)}")]
 [ApiController]
 public class ProjectsController(IMediator mediator) : ApiControllerBase
 {
@@ -49,6 +50,7 @@ public class ProjectsController(IMediator mediator) : ApiControllerBase
         return HandleResult(result, "Project updated successfully");
     }
 
+    [Authorize(Roles = nameof(AppRoles.Admin))]
     [HttpDelete(ApiRoutes.Projects.Delete)]
     public async Task<ActionResult<ApiResponse>> Delete([FromRoute] Guid id)
     {

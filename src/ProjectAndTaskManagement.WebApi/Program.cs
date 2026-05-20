@@ -2,6 +2,7 @@ using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using ProjectAndTaskManagement.Application;
 using ProjectAndTaskManagement.Infrastructure;
+using ProjectAndTaskManagement.Infrastructure.Data;
 using ProjectAndTaskManagement.WebApi.Middlewares;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -72,6 +73,9 @@ builder.Services.AddCors(options =>
 });
 
 var app = builder.Build();
+
+// Automatically apply database migrations and seed default data
+await app.Services.InitialiseDatabaseAsync();
 
 app.UseSwagger();
 app.UseSwaggerUI();

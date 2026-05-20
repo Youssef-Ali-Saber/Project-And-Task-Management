@@ -8,13 +8,16 @@ using ProjectAndTaskManagement.Application.Interfaces;
 
 namespace ProjectAndTaskManagement.Infrastructure.Services;
 
-public class TokenService(JwtConfigurations jwtConfigs) : ITokenService
+public class TokenService(
+    JwtConfigurations jwtConfigs,
+    UserManager<IdentityUser<Guid>> userManager) : ITokenService
 {    
-    public string GenerateToken(IdentityUser<Guid> user)
+    public async Task<string> GenerateTokenAsync(IdentityUser<Guid> user)
     {
         var secretKey = jwtConfigs.Key;
     
         var key = Encoding.UTF8.GetBytes(secretKey);
+        var roles = await userManager.GetRolesAsync(user);
 
         var claims = new List<Claim>
         {
@@ -23,6 +26,7 @@ public class TokenService(JwtConfigurations jwtConfigs) : ITokenService
             new(JwtRegisteredClaimNames.Email, user.Email ?? string.Empty),
             new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
         };
+        claims.AddRange(roles.Select(role => new Claim(ClaimTypes.Role, role)));
 
         var tokenDescriptor = new SecurityTokenDescriptor
         {

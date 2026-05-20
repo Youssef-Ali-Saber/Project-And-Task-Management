@@ -8,12 +8,13 @@ using ProjectAndTaskManagement.Application.Features.Tasks.Commands.DeleteTask;
 using ProjectAndTaskManagement.Application.Features.Tasks.Commands.UpdateTaskStatus;
 using ProjectAndTaskManagement.Application.Features.Tasks.Queries.GetTasksByProject;
 using ProjectAndTaskManagement.Application.Routes;
+using ProjectAndTaskManagement.Domain.Enums;
 using ProjectAndTaskManagement.Domain.Enums.Projects;
 using ProjectAndTaskManagement.WebApi.Controllers.Base;
 
 namespace ProjectAndTaskManagement.WebApi.Controllers;
 
-[Authorize]
+[Authorize(Roles = $"{nameof(AppRoles.Admin)},{nameof(AppRoles.User)}")]
 [ApiController]
 public class TasksController(IMediator mediator) : ApiControllerBase
 {
@@ -33,6 +34,7 @@ public class TasksController(IMediator mediator) : ApiControllerBase
         return HandleResult(result, "Task status updated successfully");
     }
 
+    [Authorize(Roles = nameof(AppRoles.Admin))]
     [HttpDelete(ApiRoutes.Tasks.Delete)]
     public async Task<ActionResult<ApiResponse>> Delete([FromRoute] Guid id)
     {
