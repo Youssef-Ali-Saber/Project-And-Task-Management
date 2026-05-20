@@ -42,7 +42,7 @@ public class ProjectsController(IMediator mediator) : ApiControllerBase
     }
 
     [HttpPut(ApiRoutes.Projects.Update)]
-    public async Task<ActionResult<ApiResponse>> Update([FromRoute] Guid id, [FromBody] UpdateProjectCommand command)
+    public async Task<ActionResult<ApiResponse>> Update([FromBody] UpdateProjectCommand command)
     {
         var result = await mediator.Send(command);
 

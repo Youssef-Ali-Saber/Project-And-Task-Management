@@ -17,7 +17,7 @@ public static class ApiRoutes
         public const string Create = ModuleUrl;
         public const string GetAll = ModuleUrl;
         public const string GetById = ModuleUrl + "/{id:guid}";
-        public const string Update = ModuleUrl + "/{id:guid}";
+        public const string Update = ModuleUrl;
         public const string Delete = ModuleUrl + "/{id:guid}";
     }
     
