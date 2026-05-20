@@ -2,13 +2,15 @@ using System.Linq.Expressions;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using ProjectAndTaskManagement.Application.Interfaces;
 using ProjectAndTaskManagement.Domain.Entities.Base;
 using ProjectAndTaskManagement.Domain.Entities.Projects;
 
 namespace ProjectAndTaskManagement.Infrastructure.Data;
 
 public class ApplicationDbContext(
-    DbContextOptions<ApplicationDbContext> options) 
+    DbContextOptions<ApplicationDbContext> options,
+    ICurrentUserService currentUserService) 
     : IdentityDbContext<IdentityUser<Guid>, IdentityRole<Guid>, Guid>(options)
 {
     
@@ -50,25 +52,24 @@ public class ApplicationDbContext(
     {
         foreach (var entry in ChangeTracker.Entries<FullAuditedEntity<Guid>>())
         {
-            //todo: replace null with actual userId from currentUserService when implemented
             switch (entry.State)
             {
                 case EntityState.Added:
                     entry.Entity.CreationTime = DateTime.UtcNow;
-                    entry.Entity.CreatorId = null;
+                    entry.Entity.CreatorId = currentUserService.UserId;
                     entry.Entity.IsDeleted = false;
                     break;
                     
                 case EntityState.Modified:
                     entry.Entity.LastModificationTime = DateTime.UtcNow;
-                    entry.Entity.LastModifierId = null;
+                    entry.Entity.LastModifierId = currentUserService.UserId;
                     break;
                     
                 case EntityState.Deleted:
                     entry.State = EntityState.Modified;
                     entry.Entity.IsDeleted = true;
                     entry.Entity.DeletionTime = DateTime.UtcNow;
-                    entry.Entity.DeleterId = null;
+                    entry.Entity.DeleterId = currentUserService.UserId;
                     break;
             }
         }

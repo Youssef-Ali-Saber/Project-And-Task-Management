@@ -19,6 +19,9 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
+        // Add HttpContextAccessor for accessing user information in CurrentUserService
+        services.AddHttpContextAccessor();
+        
         // Bind configuration sections to strongly-typed classes
         var jwtConfigs = new JwtConfigurations();
         configuration.Bind(JwtConfigurations.SectionName, jwtConfigs);
@@ -49,6 +52,11 @@ public static class DependencyInjection
         
         // Register TokenService
         services.AddScoped<ITokenService, TokenService>();
+        
+        // Register CurrentUserService
+        services.AddScoped<ICurrentUserService, CurrentUserService>();
+        
+        //Register Repositories and Unit of Work
         services.AddScoped(typeof(IGenericRepository<,>), typeof(GenericRepository<,>));
         services.AddScoped<IProjectRepository, ProjectRepository>();
         services.AddScoped<IProjectTaskRepository, ProjectTaskRepository>();
