@@ -23,14 +23,8 @@ public class GetAllProjectsQueryHandler(
 
         var (projects, totalCount) = await projectRepository.GetPagedAsync(request.PageNumber, request.PageSize, cancellationToken);
 
-        var projectDtos = projects.Select(p => new ProjectResult
-        {
-            Id = p.Id,
-            Name = p.Name,
-            Description = p.Description,
-            CreatedAt = p.CreationTime
-        }).ToList();
-
+        var projectDtos = projects.Select(ProjectResult.FromEntity).ToList();
+        
         var paginatedList = new PaginatedList<ProjectResult>(projectDtos, totalCount, request.PageNumber, request.PageSize);
         await cacheService.SetAsync(cacheKey, paginatedList, cancellationToken: cancellationToken);
 

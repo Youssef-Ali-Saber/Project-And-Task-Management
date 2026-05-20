@@ -30,16 +30,7 @@ public class GetTasksByProjectQueryHandler(
 
         var (tasks, totalCount) = await taskRepository.GetPagedByProjectIdAsync(request.ProjectId, request.PageNumber, request.PageSize, cancellationToken);
 
-        var taskDtos = tasks.Select(t => new ProjectTaskResult
-        {
-            Id = t.Id,
-            Title = t.Title,
-            Description = t.Description,
-            Status = t.Status,
-            Priority = t.Priority,
-            DueDate = t.DueDate,
-            ProjectId = t.ProjectId
-        }).ToList();
+        var taskDtos = tasks.Select(ProjectTaskResult.FromEntity).ToList();
 
         var paginatedList = new PaginatedList<ProjectTaskResult>(taskDtos, totalCount, request.PageNumber, request.PageSize);
         await cacheService.SetAsync(cacheKey, paginatedList, cancellationToken: cancellationToken);

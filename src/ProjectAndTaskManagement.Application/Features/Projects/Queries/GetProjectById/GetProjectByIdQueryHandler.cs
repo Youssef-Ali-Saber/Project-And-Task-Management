@@ -27,13 +27,7 @@ public class GetProjectByIdQueryHandler(
             return Result<ProjectResult>.Failure("Project not found");
         }
 
-        var projectDto = new ProjectResult
-        {
-            Id = project.Id,
-            Name = project.Name,
-            Description = project.Description,
-            CreatedAt = project.CreationTime
-        };
+        var projectDto = ProjectResult.FromEntity(project);
 
         await cacheService.SetAsync(cacheKey, projectDto, cancellationToken: cancellationToken);
 
