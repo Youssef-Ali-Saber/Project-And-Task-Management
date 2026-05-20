@@ -10,4 +10,15 @@ public static class ApiRoutes
         public const string Register = ModuleUrl + "register";
         public const string Login = ModuleUrl + "login";
     }
+    
+    public static class Projects
+    {
+        private const string ModuleUrl = BaseUrl + "projects";
+        public const string Create = ModuleUrl;
+        public const string GetAll = ModuleUrl;
+        public const string GetById = ModuleUrl + "/{id:guid}";
+        public const string Update = ModuleUrl + "/{id:guid}";
+        public const string Delete = ModuleUrl + "/{id:guid}";
+    }
+    
 }

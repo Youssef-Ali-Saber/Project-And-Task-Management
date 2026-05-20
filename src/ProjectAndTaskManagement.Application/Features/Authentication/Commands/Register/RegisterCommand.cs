@@ -19,9 +19,6 @@ public class RegisterCommandValidator : AbstractValidator<RegisterCommand>
             .WithMessage("Email is required")
             .EmailAddress();
 
-        //  "Passwords must have at least one non alphanumeric character.",
-        // "Passwords must have at least one digit ('0'-'9').",
-        // "Passwords must have at least one uppercase ('A'-'Z')."
         RuleFor(x => x.Password)
             .NotEmpty()
             .WithMessage("Password is required")
