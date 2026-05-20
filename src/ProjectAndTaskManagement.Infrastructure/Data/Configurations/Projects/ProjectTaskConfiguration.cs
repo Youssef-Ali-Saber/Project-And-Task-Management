@@ -12,10 +12,10 @@ public class ProjectTaskConfiguration : IEntityTypeConfiguration<ProjectTask>
 
         builder.Property(t => t.Title)
             .IsRequired()
-            .HasMaxLength(150);
+            .HasMaxLength(200);
 
         builder.Property(t => t.Description)
-            .HasMaxLength(500);
+            .HasMaxLength(2000);
         
         builder.Property(t => t.Status)
             .HasConversion<string>()

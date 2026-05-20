@@ -13,8 +13,6 @@ public class ProjectConfiguration : IEntityTypeConfiguration<Project>
         builder.Property(p => p.Name).IsRequired().HasMaxLength(200);
 
         builder.Property(p => p.Description).HasMaxLength(2000);
-
-        builder.Property(p => p.CreatedAt).IsRequired();
         
     }
 }
